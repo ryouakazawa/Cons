@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Under The Same Sky</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="starCanvas" aria-hidden="true"></canvas>
+
+  <div class="soft-vignette"></div>
+
+  <main>
+    <section id="opening" class="section opening active-section">
+      <p class="eyebrow">Czin</p>
+      <h1>Under The Same Sky</h1>
+      <div class="opening-text">
+        <p>There were days when I felt close to you.</p>
+        <p>There were days when I felt very far away.</p>
+        <p>Yet no matter how distant we seemed...</p>
+        <p>I never stopped looking for your light.</p>
+      </div>
+      <button id="beginBtn" class="ghost-btn">Click anywhere to begin</button>
+    </section>
+
+    <section id="sky" class="section sky-section">
+      <div class="top-bar">
+        <div>
+          <p class="eyebrow">Building Our Story</p>
+          <h2>Each star is a memory.</h2>
+        </div>
+        <p id="progressText" class="progress-text">Memories Found: 0 / 8</p>
+      </div>
+
+      <div class="constellation-stage">
+        <svg id="connectionSvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+              <feMerge>
+                <feMergeNode in="coloredBlur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <g id="memoryLines"></g>
+          <g id="zodiacLines" class="hidden-zodiac"></g>
+          <g id="zodiacLabels" class="hidden-zodiac"></g>
+        </svg>
+
+        <div id="memoryStars" class="memory-stars"></div>
+      </div>
+
+      <div class="lower-actions">
+        <button id="distanceBtn" class="ghost-btn small">Enter The Distance</button>
+        <button id="revealBtn" class="ghost-btn small hidden">Reveal Our Sky</button>
+      </div>
+    </section>
+
+    <section id="distance" class="section distance-section">
+      <p class="eyebrow">The Distance</p>
+      <div class="distance-copy">
+        <p>Sometimes even stars lose sight of one another.</p>
+        <p>It doesn't mean they've stopped existing.</p>
+        <p>Maybe we are still finding our way.</p>
+        <p>Maybe we're still learning how to reach each other.</p>
+        <p>Maybe that's okay.</p>
+      </div>
+      <button id="backToSkyBtn" class="ghost-btn">Find Our Way Back</button>
+    </section>
+
+    <section id="final" class="section final-section">
+      <p class="eyebrow">The Sky We Share</p>
+      <div class="final-layout">
+        <div class="final-message">
+          <p>Two different stars.</p>
+          <p>Two different paths.</p>
+          <p>Yet written in the same sky.</p>
+          <p class="main-final">The distance between stars is unimaginable.<br />Yet somehow, they still belong to the same constellation.</p>
+          <p>I hope one day, we can look up and see the same sky again.</p>
+        </div>
+        <div class="zodiac-card">
+          <svg id="finalZodiac" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="zodiac-names">
+            <span>Gemini ♊</span>
+            <span>Cancer ♋</span>
+          </div>
+        </div>
+      </div>
+      <button id="restartBtn" class="ghost-btn small">Restart</button>
+    </section>
+  </main>
+
+  <div id="memoryModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="closeModal" class="close-btn">× Close</button>
+      <p id="modalNumber" class="eyebrow">Memory Star</p>
+      <h3 id="modalTitle">Memory Title</h3>
+      <div id="modalImage" class="memory-image-placeholder">✦</div>
+      <p id="modalText" class="modal-text"></p>
+      <p id="modalDate" class="modal-date"></p>
+      <button id="returnSky" class="ghost-btn small">Return to the Sky</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

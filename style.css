@@ -1,0 +1,437 @@
+/*
+  UNDER THE SAME SKY
+  Edit colors, text sizes, and spacing here.
+  This site uses no external files, so it works directly on GitHub Pages.
+*/
+
+:root {
+  --bg: #030712;
+  --bg-soft: #07111f;
+  --text: #f4f1ff;
+  --muted: #b8bed8;
+  --dim: #747b99;
+  --glow: #d9c8ff;
+  --glow-strong: #ffffff;
+  --accent: #b994ff;
+  --card: rgba(9, 15, 31, 0.72);
+  --border: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0b1530 0%, var(--bg) 48%, #01030a 100%);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  overflow: hidden;
+}
+
+#starCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.soft-vignette {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.35) 72%, rgba(0, 0, 0, 0.8) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 35%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+.section {
+  display: none;
+  min-height: 100vh;
+  padding: 32px;
+  position: relative;
+}
+
+.section.active-section {
+  display: flex;
+  animation: fadeIn 900ms ease both;
+}
+
+.opening,
+.distance-section,
+.final-section {
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.sky-section {
+  flex-direction: column;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  color: var(--muted);
+  font-size: 0.72rem;
+  margin: 0 0 18px;
+}
+
+h1 {
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-size: clamp(1.9rem, 5vw, 4.4rem);
+  margin: 0 0 44px;
+  text-shadow: 0 0 24px rgba(217, 200, 255, 0.3);
+}
+
+h2 {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin: 0;
+  font-size: clamp(1.2rem, 2.4vw, 2.2rem);
+}
+
+.opening-text,
+.distance-copy,
+.final-message {
+  color: var(--muted);
+  line-height: 2;
+  letter-spacing: 0.08em;
+  max-width: 650px;
+}
+
+.ghost-btn {
+  margin-top: 42px;
+  padding: 14px 24px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border-radius: 999px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.ghost-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow: 0 0 28px rgba(185, 148, 255, 0.18);
+}
+
+.ghost-btn.small {
+  margin-top: 0;
+  padding: 12px 18px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.progress-text {
+  color: var(--muted);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.constellation-stage {
+  width: min(1120px, 100%);
+  height: min(62vh, 620px);
+  margin: 28px auto 0;
+  position: relative;
+}
+
+#connectionSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.memory-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star-btn {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px #fff, 0 0 22px var(--accent), 0 0 38px rgba(185, 148, 255, 0.7);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.star-btn.viewed {
+  background: #f8efff;
+  box-shadow: 0 0 14px #fff, 0 0 36px var(--accent), 0 0 60px rgba(185, 148, 255, 0.9);
+}
+
+.star-btn::after {
+  content: attr(data-title);
+  position: absolute;
+  left: 50%;
+  top: 150%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  transition: opacity 200ms ease;
+}
+
+.star-btn:hover::after {
+  opacity: 1;
+}
+
+.memory-line,
+.zodiac-line {
+  stroke: rgba(217, 200, 255, 0.68);
+  stroke-width: 1.6;
+  filter: url(#glow);
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: drawLine 1.2s ease forwards;
+}
+
+.zodiac-star {
+  fill: white;
+  filter: url(#glow);
+}
+
+.zodiac-label {
+  fill: var(--muted);
+  font-size: 22px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+
+.hidden-zodiac {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hidden-zodiac.show {
+  opacity: 1;
+}
+
+.lower-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 20px;
+}
+
+.modal-card {
+  width: min(520px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.45);
+}
+
+.close-btn {
+  float: right;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.modal-card h3 {
+  clear: both;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.memory-image-placeholder {
+  width: 100%;
+  height: clamp(240px, 54vh, 560px);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  background:
+    radial-gradient(circle at center, rgba(185, 148, 255, 0.3), transparent 38%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--border);
+  margin: 18px 0;
+  overflow: hidden;
+}
+
+.memory-image-placeholder.has-photo {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.memory-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 16px;
+}
+
+.empty-star {
+  filter: drop-shadow(0 0 18px var(--accent));
+}
+
+.modal-text,
+.modal-date {
+  color: var(--muted);
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+}
+
+.modal-date {
+  color: var(--dim);
+  font-size: 0.82rem;
+}
+
+.final-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 32px;
+  width: min(1180px, 100%);
+  align-items: center;
+}
+
+.final-message {
+  text-align: left;
+}
+
+.main-final {
+  color: var(--text);
+  font-size: 1.12rem;
+  margin: 38px 0;
+}
+
+.zodiac-card {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 28px;
+  padding: 18px;
+  min-height: 430px;
+  backdrop-filter: blur(10px);
+}
+
+#finalZodiac {
+  width: 100%;
+  height: 360px;
+}
+
+.zodiac-names {
+  display: flex;
+  justify-content: space-around;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.22); }
+}
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 780px) {
+  body {
+    overflow: auto;
+  }
+
+  .section {
+    padding: 24px 18px;
+    min-height: 100svh;
+  }
+
+  h1 {
+    letter-spacing: 0.22em;
+  }
+
+  .top-bar,
+  .final-layout {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .constellation-stage {
+    height: 58vh;
+  }
+
+  .final-message {
+    text-align: center;
+  }
+
+  .modal-card {
+    width: min(94vw, 520px);
+    max-height: 90svh;
+    padding: 20px;
+  }
+
+  .memory-image-placeholder {
+    height: min(56svh, 520px);
+  }
+
+  .zodiac-card {
+    min-height: 330px;
+  }
+
+  #finalZodiac {
+    height: 270px;
+  }
+}
